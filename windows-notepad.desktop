@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Notepad
+Comment=Windows 11 style text editor with session restore
+Exec=/usr/local/bin/windows-notepad
+Icon=text-editor
+Terminal=false
+Type=Application
+Categories=Utility;TextEditor;GTK;
+Keywords=text;editor;notepad;windows;
+MimeType=text/plain;text/markdown;
+StartupNotify=true
