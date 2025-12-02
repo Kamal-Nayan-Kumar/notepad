@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""
-Windows 11 Notepad - Fixed Taskbar Icon
-Application ID matches desktop file for proper icon display
-"""
 
 import gi
 gi.require_version('Gtk', '4.0')
@@ -115,7 +111,21 @@ class MarkdownRenderer:
                 self.buffer.apply_tag_by_name("hidden", line_start, symbol_end)
                 self.buffer.apply_tag_by_name("quote", symbol_end, line_end)
             elif line.startswith(('- ', '* ', '+ ')):
-                self.buffer.apply_tag_by_name("list", line_start, line_end)
+                # 1) Replace leading marker with bullet in the plain text
+                #    (so buffer content itself has "• " instead of "- ")
+                new_line = '• ' + line[2:]          # from "- item" → "• item"
+
+                # 2) Replace the line text in the buffer
+                self.buffer.delete(line_start, line_end)
+                self.buffer.insert(line_start, new_line)
+
+                # 3) Recompute end iter for the new line and apply list tag
+                new_end = self.buffer.get_iter_at_offset(
+                    current_pos + len(new_line)
+                )
+                self.buffer.apply_tag_by_name("list", line_start, new_end)
+
+
             elif re.match(r'^\d+\. ', line):
                 self.buffer.apply_tag_by_name("list", line_start, line_end)
 
